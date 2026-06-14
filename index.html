@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flappy Friend</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell" aria-label="Flappy Bird style game">
+    <section class="hud" aria-live="polite">
+      <span class="hud-label">Score</span>
+      <span id="score">0</span>
+    </section>
+
+    <canvas id="gameCanvas" width="432" height="720" aria-label="Game area"></canvas>
+
+    <section id="startScreen" class="screen-panel">
+      <h1>Flappy Friend</h1>
+      <p>Dodge the pipes, chase suspicious glory, and try not to become wall art.</p>
+      <button id="startButton" type="button">Begin Story</button>
+    </section>
+
+    <section id="storyScreen" class="story-screen hidden" aria-live="polite">
+      <button id="skipStoryButton" class="story-skip" type="button">Skip</button>
+      <div class="story-content">
+        <span id="storyChapter" class="story-chapter">Chapter 1</span>
+        <p id="storyText" class="story-text"></p>
+        <div id="storyProgress" class="story-progress" aria-hidden="true"></div>
+        <button id="nextStoryButton" type="button">Next</button>
+      </div>
+    </section>
+
+    <section id="gameOverScreen" class="game-over-screen hidden" aria-hidden="true">
+      <video id="gameOverVideo" class="game-over-video" playsinline preload="auto">
+        <source src="gameover.mp4" type="video/mp4">
+      </video>
+
+      <div id="gameOverResults" class="game-over-results hidden" aria-live="polite">
+        <p id="finalScore">Score: 0</p>
+        <p id="bestScore">Best: 0</p>
+      </div>
+
+      <button id="restartButton" type="button" class="game-over-restart">Restart</button>
+    </section>
+
+    <section id="victoryScreen" class="victory-screen hidden" aria-hidden="true">
+      <span class="victory-label">Mission Complete</span>
+      <img class="victory-character" src="character.png" alt="Archit">
+      <h2>Archit pahuch gaya!</h2>
+      <p>Jay Mutthmare ko paar karke Archit apne papa Sudhanshu ke paas pahuch gaya.</p>
+      <strong id="victoryScore">Final Score: 39</strong>
+      <p class="victory-thanks">Thank you all cuties for help - Archit</p>
+      <button id="playAgainButton" type="button">Play Again</button>
+    </section>
+
+    <div id="messageToast" class="message-toast hidden" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

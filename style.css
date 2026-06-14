@@ -1,0 +1,367 @@
+:root {
+  color-scheme: light;
+  --ink: #1f2430;
+  --panel: rgba(255, 255, 255, 0.88);
+  --panel-border: rgba(31, 36, 48, 0.16);
+  --button: #f05a3c;
+  --button-hover: #d94a30;
+  --sky-top: #7dd8ff;
+  --sky-bottom: #f9d078;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  align-items: center;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.55), transparent 26%),
+    linear-gradient(145deg, #25324a 0%, #315b7d 44%, #f9b76d 100%);
+  color: var(--ink);
+  display: flex;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  justify-content: center;
+  min-height: 100%;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.game-shell {
+  aspect-ratio: 3 / 5;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 8px;
+  box-shadow: 0 26px 70px rgba(9, 18, 36, 0.38);
+  overflow: hidden;
+  position: relative;
+  width: min(432px, calc((100vh - 32px) * 0.6), calc(100vw - 32px));
+}
+
+#gameCanvas {
+  background: linear-gradient(var(--sky-top), var(--sky-bottom));
+  display: block;
+  height: 100%;
+  touch-action: none;
+  width: 100%;
+}
+
+.hud {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  display: flex;
+  gap: 8px;
+  left: 14px;
+  min-width: 96px;
+  padding: 8px 12px;
+  position: absolute;
+  top: 14px;
+  z-index: 3;
+}
+
+.hud-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+#score {
+  font-size: 1.55rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.screen-panel {
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  box-shadow: 0 18px 45px rgba(31, 36, 48, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  left: 50%;
+  max-width: calc(100% - 40px);
+  padding: 24px;
+  position: absolute;
+  text-align: center;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  z-index: 4;
+}
+
+.screen-panel h1,
+.screen-panel h2,
+.screen-panel p {
+  margin: 0;
+}
+
+.screen-panel h1,
+.screen-panel h2 {
+  font-size: clamp(2rem, 10vw, 3.2rem);
+  line-height: 0.95;
+}
+
+.screen-panel p {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.story-screen {
+  background: rgba(10, 18, 31, 0.9);
+  color: white;
+  inset: 0;
+  position: absolute;
+  z-index: 5;
+}
+
+.story-content {
+  left: 50%;
+  padding: 28px;
+  position: absolute;
+  text-align: center;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(360px, calc(100% - 32px));
+}
+
+.story-chapter {
+  color: #f9d078;
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 900;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.story-text {
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.4;
+  margin: 0 0 24px;
+  min-height: 122px;
+  animation: storyReveal 360ms ease both;
+}
+
+.story-progress {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.story-dot {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  height: 8px;
+  width: 8px;
+}
+
+.story-dot.active {
+  background: #f9d078;
+}
+
+.story-skip {
+  background: rgba(255, 255, 255, 0.14);
+  min-height: 38px;
+  min-width: 72px;
+  padding: 8px 12px;
+  position: absolute;
+  right: 16px;
+  top: 16px;
+}
+
+@keyframes storyReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+button {
+  background: var(--button);
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 900;
+  min-height: 46px;
+  min-width: 138px;
+  padding: 12px 18px;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+button:hover,
+button:focus-visible {
+  background: var(--button-hover);
+  transform: translateY(-1px);
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(31, 36, 48, 0.4);
+  outline-offset: 3px;
+}
+
+.message-toast {
+  background: rgba(31, 36, 48, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  bottom: 86px;
+  color: white;
+  font-weight: 800;
+  left: 50%;
+  max-width: calc(100% - 40px);
+  padding: 12px 16px;
+  position: absolute;
+  text-align: center;
+  transform: translateX(-50%);
+  width: 310px;
+  z-index: 5;
+}
+
+.game-over-screen {
+  background: #000;
+  inset: 0;
+  position: absolute;
+  z-index: 6;
+}
+
+.game-over-video {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.game-over-results {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  box-shadow: 0 18px 45px rgba(31, 36, 48, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  left: 50%;
+  max-width: calc(100% - 40px);
+  padding: 20px 24px;
+  position: absolute;
+  text-align: center;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 280px;
+  z-index: 2;
+}
+
+.game-over-results p {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.game-over-restart {
+  bottom: 24px;
+  left: auto;
+  min-width: 160px;
+  position: absolute;
+  right: 24px;
+  transform: none;
+  z-index: 2;
+}
+
+.game-over-restart:hover,
+.game-over-restart:focus-visible {
+  transform: translateY(-1px);
+}
+
+.victory-screen {
+  align-items: center;
+  background: rgba(13, 31, 42, 0.94);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  inset: 0;
+  justify-content: center;
+  padding: 28px;
+  position: absolute;
+  text-align: center;
+  z-index: 7;
+}
+
+.victory-label {
+  color: #f9d078;
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.victory-character {
+  border: 4px solid white;
+  border-radius: 50%;
+  height: 112px;
+  object-fit: cover;
+  width: 112px;
+}
+
+.victory-screen h2,
+.victory-screen p {
+  margin: 0;
+}
+
+.victory-screen h2 {
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.victory-screen p {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  max-width: 330px;
+}
+
+.victory-screen strong {
+  color: #f9d078;
+  font-size: 1.2rem;
+}
+
+.victory-screen .victory-thanks {
+  color: #f9d078;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 460px) {
+  body {
+    padding: 0;
+  }
+
+  .game-shell {
+    border: 0;
+    border-radius: 0;
+    width: min(100vw, 60vh);
+  }
+
+  .screen-panel {
+    padding: 20px;
+  }
+}
